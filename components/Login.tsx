@@ -7,7 +7,7 @@ import {
   GoogleAuthProvider, 
   signInAnonymously 
 } from 'firebase/auth';
-import { FiArrowUpRight, FiCheck, FiEye, FiEyeOff, FiLock, FiMail, FiUser } from 'react-icons/fi';
+import { FiArrowUpRight, FiCheck, FiEye, FiEyeOff, FiLock, FiMail, FiTrendingUp } from 'react-icons/fi';
 
 const getAuthErrorMessage = (error: unknown) => {
   if (
@@ -80,12 +80,15 @@ const Login: React.FC = () => {
   };
 
   return (
-    <main className="min-h-screen bg-[#f4f6fb] px-4 py-6 sm:px-8 sm:py-10">
-      <div className="mx-auto grid min-h-[min(780px,calc(100vh-3rem))] max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_80px_-28px_rgba(27,39,73,0.28)] lg:grid-cols-[1.05fr_0.95fr]">
-        <section className="relative hidden flex-col justify-between overflow-hidden bg-[#18234b] p-10 text-white sm:p-12 lg:flex xl:p-16">
-          <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/10" />
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10" />
-          <div className="absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-indigo-500/20 blur-3xl" />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f5f4f1] px-4 py-6 sm:px-8 sm:py-10">
+      <div className="pointer-events-none absolute -left-32 top-12 h-80 w-80 rounded-full bg-violet-200/40 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-amber-100/60 blur-3xl" />
+      <div className="relative mx-auto grid min-h-[min(780px,calc(100vh-3rem))] w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-[0_32px_100px_-40px_rgba(40,34,72,0.35)] lg:grid-cols-[1.05fr_0.95fr]">
+        <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#4d36bd] via-[#39258e] to-[#211b58] p-10 text-white sm:p-12 lg:flex xl:p-16">
+          <div className="absolute inset-0 opacity-[0.12]" style={{ backgroundImage: 'radial-gradient(#fff 0.7px, transparent 0.7px)', backgroundSize: '18px 18px' }} />
+          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full border border-white/10" />
+          <div className="absolute -right-12 -top-12 h-64 w-64 rounded-full border border-white/10" />
+          <div className="absolute -bottom-44 -left-24 h-96 w-96 rounded-full bg-fuchsia-400/20 blur-3xl" />
 
           <div className="relative z-10 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-indigo-700 shadow-lg shadow-indigo-950/20">
@@ -94,44 +97,60 @@ const Login: React.FC = () => {
             <span className="text-lg font-semibold tracking-tight">New Reality</span>
           </div>
 
-          <div className="relative z-10 my-14 max-w-lg">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-indigo-200">A little better, every day</p>
-            <h2 className="text-4xl font-semibold leading-[1.12] tracking-tight xl:text-5xl">
-              Make room for the person you&apos;re becoming.
+          <div className="relative z-10 my-10">
+            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-2 text-xs font-medium tracking-wide text-violet-100">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.8)]" />
+              YOUR PERSONAL GROWTH SPACE
+            </div>
+            <h2 className="max-w-lg text-4xl font-semibold leading-[1.08] tracking-[-0.04em] xl:text-[3.4rem]">
+              Small steps.<br />
+              <span className="text-violet-200">A life that feels</span><br />
+              more like yours.
             </h2>
-            <p className="mt-6 max-w-md text-base leading-7 text-indigo-100/75">
-              Turn meaningful goals into small, steady steps. Your next chapter starts with one.
+            <p className="mt-6 max-w-sm text-base leading-7 text-indigo-100/75">
+              Make your goals feel closer with a simple plan, thoughtful reflection, and a little consistency.
             </p>
 
-            <div className="mt-10 space-y-4">
-              {['Build habits that stick', 'Keep your goals in focus', 'Celebrate every bit of progress'].map((item) => (
-                <div key={item} className="flex items-center gap-3 text-sm text-indigo-50/90">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-emerald-300">
-                    <FiCheck size={14} aria-hidden="true" />
-                  </span>
-                  {item}
+            <div className="relative mt-11 max-w-md rounded-2xl border border-white/15 bg-white/[0.08] p-5 shadow-2xl shadow-indigo-950/20 backdrop-blur-sm">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-violet-200/80">A practice, not a race</p>
+                  <p className="mt-2 text-lg font-medium tracking-tight">Progress starts here</p>
                 </div>
-              ))}
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-300/15 text-emerald-200">
+                  <FiTrendingUp size={23} aria-hidden="true" />
+                </div>
+              </div>
+              <div className="mt-6 flex items-center gap-2">
+                <div className="h-1.5 flex-1 rounded-full bg-white/15"><div className="h-full w-1/3 rounded-full bg-gradient-to-r from-emerald-300 to-teal-200" /></div>
+                <span className="text-[11px] text-indigo-100/65">one step at a time</span>
+              </div>
+              <div className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full bg-amber-300 text-amber-950 shadow-lg">
+                <FiCheck size={16} aria-hidden="true" />
+              </div>
             </div>
           </div>
 
-          <p className="relative z-10 text-xs text-indigo-200/60">Your growth, at your own pace.</p>
+          <div className="relative z-10 flex items-center justify-between text-xs text-indigo-200/60">
+            <span>Thoughtful progress, at your own pace.</span>
+            <span>01 — BEGIN</span>
+          </div>
         </section>
 
         <section className="flex items-center justify-center px-6 py-10 sm:px-12 lg:px-12 xl:px-16">
           <div className="w-full max-w-md">
             <div className="mb-9 flex items-center gap-3 lg:hidden">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-lg shadow-indigo-600/20">
                 <FiArrowUpRight size={22} aria-hidden="true" />
               </div>
               <span className="text-lg font-semibold tracking-tight text-slate-900">New Reality</span>
             </div>
 
             <div className="mb-8">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
-                <FiUser size={23} aria-hidden="true" />
-              </div>
-              <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
+                {isSignUp ? 'Your next chapter' : 'Your journey continues'}
+              </p>
+              <h1 className="text-[2rem] font-semibold tracking-[-0.035em] text-slate-900">
                 {isSignUp ? 'Create your account' : 'Welcome back'}
               </h1>
               <p className="mt-2 text-sm leading-6 text-slate-500">
