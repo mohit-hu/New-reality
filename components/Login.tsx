@@ -9,6 +9,19 @@ import {
 } from 'firebase/auth';
 import { FiUser, FiLock, FiMail } from 'react-icons/fi';
 
+const getAuthErrorMessage = (error: unknown) => {
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    error.code === 'auth/unauthorized-domain'
+  ) {
+    return `This domain (${window.location.hostname}) is not authorized for Firebase Authentication. Add it in Firebase Console > Authentication > Settings > Authorized domains.`;
+  }
+
+  return error instanceof Error ? error.message : String(error);
+};
+
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,8 +40,8 @@ const Login: React.FC = () => {
       } else {
         await signInWithEmailAndPassword(auth, email, password);
       }
-    } catch (error: any) {
-      setError(error.message);
+    } catch (error: unknown) {
+      setError(getAuthErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -42,9 +55,9 @@ const Login: React.FC = () => {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(auth, provider);
       console.log('User signed in:', result.user);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error signing in with Google:', error);
-      setError(error.message);
+      setError(getAuthErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -57,9 +70,9 @@ const Login: React.FC = () => {
     try {
       const result = await signInAnonymously(auth);
       console.log('Anonymous user signed in:', result.user);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error signing in anonymously:', error);
-      setError(error.message);
+      setError(getAuthErrorMessage(error));
     } finally {
       setLoading(false);
     }
